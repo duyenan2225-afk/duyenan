@@ -1,0 +1,36 @@
+CẨM NANG Y KHOA — BẢN PWA
+
+CẤU TRÚC
+- index.html: nội dung HTML gốc; chỉ thêm metadata PWA, CSS tối ưu màn hình nhỏ và đăng ký service worker.
+- manifest.webmanifest: cấu hình cài đặt PWA.
+- sw.js: cache manifest/biểu tượng; sau lần mở online thành công sẽ lưu bản HTML chính để hỗ trợ mở lại offline.
+- icon-192.png / icon-512.png: biểu tượng trích từ logo gốc.
+
+XUẤT BẢN KHUYÊN DÙNG: GITHUB PAGES + GITHUB DESKTOP
+File HTML khoảng 31,9 MB: lớn hơn giới hạn upload bằng trình duyệt GitHub (25 MiB), nhưng nhỏ hơn giới hạn 100 MiB khi đẩy bằng Git/command line. GitHub Pages cho phép website đã xuất bản tối đa 1 GB. Vì vậy không tải file HTML bằng nút Upload files trên trình duyệt.
+
+1. Cài GitHub Desktop: https://desktop.github.com/
+2. Đăng nhập tài khoản GitHub trong GitHub Desktop.
+3. Trên GitHub.com, tạo repository mới tên cam-nang-y-khoa; chọn Public; có thể bỏ chọn README/.gitignore/license để repo trống.
+4. Trong GitHub Desktop: File > Clone repository > chọn cam-nang-y-khoa > Clone.
+5. Mở thư mục local repository. Giải nén ZIP này; mở thư mục cam_nang_y_khoa_pwa bên trong; sao chép TOÀN BỘ nội dung bên trong (index.html, manifest, sw.js, các icon, hướng dẫn) vào thư mục repository vừa clone. Đảm bảo index.html nằm ngay ở thư mục gốc repository, không nằm trong một thư mục con.
+6. Quay lại GitHub Desktop; nhập Summary: “Publish medical handbook PWA”; chọn Commit to main.
+7. Nhấn Push origin để tải file lên GitHub. Lần đầu có thể mất thời gian do HTML lớn.
+8. Mở repository trên GitHub.com > Settings > Pages.
+9. Trong Build and deployment, chọn Deploy from a branch; Branch chọn main; Folder chọn /(root); nhấn Save.
+10. Đợi GitHub Pages xuất bản. Địa chỉ thường có dạng https://TEN-TAI-KHOAN.github.io/cam-nang-y-khoa/ . Dùng URL thực tế hiện trong Settings > Pages.
+
+CÀI TRÊN IPHONE / IPAD
+1. Mở URL Pages bằng Safari.
+2. Nhấn Share > Add to Home Screen.
+3. Bật Open as Web App (nếu hiện) > Add.
+4. Mở ứng dụng khi có Internet ít nhất một lần. Sau đó có thể thử chế độ máy bay để kiểm tra bản HTML đã cache.
+
+LƯU Ý QUAN TRỌNG
+- Không dùng GitHub web Upload files cho index.html 31,9 MB: giới hạn trình duyệt là 25 MiB. Git/command line cho phép file đến 100 MiB; file hiện tại thấp hơn mức này.
+- GitHub Pages giới hạn tổng website đã xuất bản 1 GB; gói hiện tại thấp hơn nhiều.
+- Service worker không tải trước HTML 32 MB trong lúc cài đặt. Nó cache HTML sau lần truy cập online đầu tiên để tránh quá trình cài PWA thất bại vì thiếu dung lượng.
+- Dữ liệu offline trên iOS phụ thuộc dung lượng trống và chính sách lưu trữ của iOS; không thể bảo đảm cache tồn tại vĩnh viễn.
+- Chức năng gọi AI/API bên ngoài cần Internet và khóa API hợp lệ.
+- Không công khai dữ liệu bệnh nhân hoặc thông tin định danh.
+- Khi cập nhật nội dung, thay index.html trong repository, commit và push lại. Khi thay đổi logic service worker, tăng CACHE_NAME trong sw.js để phát hành cache mới.
